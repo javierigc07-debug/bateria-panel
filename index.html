@@ -1440,8 +1440,10 @@
       align-items: center;
     }
     html[data-theme="ds"] .battery-container {
-      padding: 12px 12px 10px;
-      margin: 0;
+      height: auto !important;
+      display: block !important;
+      padding: 12px 12px 12px !important;
+      margin: 0 !important;
     }
 
     /* DS Lite Battery HUD (SOC + 3x3 Fill Square + Square Clock + Stepped Bar + Black 3-Stat Bar) */
@@ -1630,7 +1632,8 @@
       margin: 0;
       gap: 10px;
     }
-    html[data-theme="ds"] .p-col {
+    html[data-theme="ds"] .p-col,
+    html[data-theme="ds"] .p-col.output {
       background: linear-gradient(180deg, #ffffff 0%, #eaeff4 100%);
       border: 2px solid #282828;
       padding: 9px 12px;
