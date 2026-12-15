@@ -6,7 +6,7 @@
   <title>Baterías</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=DotGothic16&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&family=Pixelify+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        RESET & VARIABLES — ECOFLOW PURE OLED THEME
@@ -1086,6 +1086,680 @@
       html[data-theme="ps3"] .ps3-soc-num { font-size: 5.1rem; }
       html[data-theme="ps3"] .ps3-bar-track { height: 14px; }
     }
+
+    /* ═══════════════════════════════════════════════════════════════
+       MINI MENÚ SELECTOR DE TEMA (Header 🎨 — funciona en todos los temas)
+    ═══════════════════════════════════════════════════════════════ */
+    .hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+    .theme-menu {
+      position: fixed;
+      top: 66px;
+      right: 16px;
+      z-index: 300;
+      width: 268px;
+      max-width: calc(100vw - 24px);
+      background: #141820;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .theme-menu.open { display: flex; }
+    .tm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #9aa4b4;
+      padding: 0 2px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tm-close {
+      background: none;
+      border: none;
+      color: #9aa4b4;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .tm-close:hover { color: #fff; }
+    .tm-list { display: flex; flex-direction: column; gap: 6px; }
+    .tm-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .tm-item:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.25); }
+    .tm-item.active {
+      border-color: #00ff88;
+      background: rgba(0, 255, 136, 0.12);
+    }
+    .tm-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .tm-dot-eco { background: linear-gradient(135deg, #000000 55%, #00ff88 100%); }
+    .tm-dot-ps3 { background: linear-gradient(135deg, #061834 0%, #1c65b8 60%, #7ad8ff 100%); }
+    .tm-dot-ds  {
+      background:
+        linear-gradient(to right, rgba(160,185,210,0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(160,185,210,0.45) 1px, transparent 1px),
+        linear-gradient(180deg, #9cd4ff 0%, #ffffff 60%);
+      background-size: 7px 7px, 7px 7px, 100% 100%;
+      border-color: #222;
+    }
+    .tm-meta { flex: 1; min-width: 0; }
+    .tm-name { font-size: 0.84rem; font-weight: 700; line-height: 1.2; display: block; }
+    .tm-desc { font-size: 0.7rem; color: #9aa4b4; display: block; }
+    .tm-check { font-size: 0.85rem; opacity: 0; color: #00ff88; font-weight: 800; }
+    .tm-item.active .tm-check { opacity: 1; }
+
+    .tm-ds-colors {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .tm-ds-colors.show { display: flex; }
+    .tm-ds-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .tm-swatches {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+    }
+    .tm-swatch {
+      height: 22px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.3);
+    }
+    .tm-swatch.active {
+      border: 2px solid #ffffff;
+      outline: 2px solid #000000;
+      transform: scale(1.08);
+    }
+    .swatch-ds {
+      background:
+        linear-gradient(to right, rgba(160,185,210,0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(160,185,210,0.45) 1px, transparent 1px),
+        linear-gradient(180deg, #9cd4ff 0%, #ffffff 55%);
+      background-size: 8px 8px, 8px 8px, 100% 100%;
+    }
+    .theme-picker { grid-template-columns: repeat(3, 1fr); }
+
+    /* DS HUD hidden by default (only visible in data-theme="ds") */
+    .ds-bat-hud { display: none; }
+
+    /* Stylus Tap Pixel Ring (only spawned in DS theme) */
+    .ds-stylus-ring {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      margin-left: -6px;
+      margin-top: -6px;
+      border: 2px solid var(--ds-accent-dark, #1868b0);
+      pointer-events: none;
+      z-index: 999;
+      animation: dsStylusPop 0.36s steps(6, end) forwards;
+    }
+    @keyframes dsStylusPop {
+      0% { transform: scale(0.5); opacity: 1; }
+      100% { transform: scale(3.0); opacity: 0; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       TEMA NINTENDO DS LITE (html[data-theme="ds"])
+       Auténtico firmware DS Lite: cuadrícula, PictoChat, reloj cuadrado,
+       scanlines metálicas y 16 colores favoritos
+    ═══════════════════════════════════════════════════════════════ */
+    html[data-theme="ds"] {
+      --ds-accent: #38a0f0;
+      --ds-accent-dark: #1868b0;
+      --ds-accent-light: #9cd4ff;
+      --ds-accent-pale: #e8f5ff;
+      --ds-grid: #d4dce4;
+      --ds-ink: #181818;
+      --ds-muted: #5a6470;
+      --st-green: #20b838;
+      --st-orange: #f07818;
+      --st-red: #e82828;
+      --bg-oled: #c4cbd3;
+      --card-bg: #ffffff;
+      --card-bg-sub: #f0f4f8;
+      --card-border: #282828;
+      --text-white: #181818;
+      --text-muted: #5a6470;
+      --text-dim: #7a8490;
+    }
+    html[data-theme="ds"] body {
+      background-color: #c4cbd3;
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.18) 0px,
+        rgba(255, 255, 255, 0.18) 2px,
+        transparent 2px,
+        transparent 4px
+      );
+      color: var(--ds-ink);
+      font-family: 'DotGothic16', monospace;
+    }
+    html[data-theme="ds"] .ambient-wave,
+    html[data-theme="ds"] .ps3-backdrop,
+    html[data-theme="ds"] .ps3-bat-hud,
+    html[data-theme="ds"] .time-block,
+    html[data-theme="ds"] .battery-svg,
+    html[data-theme="ds"] .battery-svg-desktop,
+    html[data-theme="ds"] .soc-pointer-wrap,
+    html[data-theme="ds"] .back-btn {
+      display: none !important;
+    }
+    html[data-theme="ds"] .app-viewport {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, var(--ds-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--ds-grid) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border-left: 2px solid #282828;
+      border-right: 2px solid #282828;
+      padding: 0 0 64px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    }
+    @media (min-width: 1024px) {
+      html[data-theme="ds"] .app-viewport {
+        margin: 16px auto;
+        min-height: calc(100vh - 32px);
+        border: 2px solid #282828;
+        box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #8c96a2, 0 20px 44px rgba(0, 0, 0, 0.22);
+      }
+    }
+
+    /* BIOS Top Bar */
+    html[data-theme="ds"] .app-header {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 2px, transparent 2px, transparent 4px),
+        linear-gradient(180deg, var(--ds-accent-light) 0%, var(--ds-accent-pale) 100%);
+      border-bottom: 2px solid #282828;
+      padding: 8px 12px;
+      margin-bottom: 0;
+    }
+    html[data-theme="ds"] .device-name {
+      font-family: 'DotGothic16', monospace;
+      font-size: 1.08rem;
+      color: #181818;
+      letter-spacing: 0.02em;
+    }
+    html[data-theme="ds"] .status-badge {
+      border-radius: 0;
+      border: 2px solid #222;
+      background: #101010;
+      color: #f83030;
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.62rem;
+      padding: 2px 7px;
+    }
+    html[data-theme="ds"] .status-badge.online {
+      background: #101010;
+      border-color: #20b838;
+      color: #20d848;
+    }
+    html[data-theme="ds"] .last-sync {
+      color: #384250;
+      font-family: 'DotGothic16', monospace;
+      font-size: 0.78rem;
+    }
+    html[data-theme="ds"] .settings-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 0;
+      border: 2px solid #282828;
+      background: linear-gradient(180deg, var(--ds-accent-light) 0%, #ffffff 78%);
+      box-shadow: inset 0 0 0 1px #ffffff;
+      color: #181818;
+      font-size: 0.95rem;
+    }
+    html[data-theme="ds"] .settings-btn:hover {
+      background: linear-gradient(180deg, var(--ds-accent) 0%, var(--ds-accent-pale) 82%);
+    }
+
+    /* Metallic Scanline Hinge Tabs */
+    html[data-theme="ds"] .tabs-nav {
+      background:
+        repeating-linear-gradient(0deg, #cfd4da 0px, #cfd4da 2px, #dde1e6 2px, #dde1e6 4px);
+      border-bottom: 2px solid #282828;
+      border-radius: 0;
+      padding: 6px 12px;
+      margin: 0 0 12px;
+      gap: 8px;
+    }
+    html[data-theme="ds"] .tab-btn {
+      border-radius: 0;
+      border: 2px solid #282828;
+      background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 100%);
+      color: #181818;
+      font-family: 'DotGothic16', monospace;
+      font-size: 0.88rem;
+      padding: 6px 10px;
+      box-shadow: inset 0 0 0 1px #ffffff;
+    }
+    html[data-theme="ds"] .tab-btn.active {
+      background: linear-gradient(180deg, var(--ds-accent-light) 0%, var(--ds-accent) 100%);
+      color: #ffffff;
+      text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+      border-color: #282828;
+    }
+
+    html[data-theme="ds"] .view-section {
+      padding: 0 12px;
+    }
+    @media (min-width: 1024px) {
+      html[data-theme="ds"] .view-section { padding: 0 16px; }
+    }
+
+    /* PictoChat Hero Card */
+    html[data-theme="ds"] .live-hero {
+      background: #ffffff;
+      border: 2px solid #282828;
+      border-radius: 0;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.14);
+      padding: 0;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    html[data-theme="ds"] .hero-head {
+      display: flex !important;
+      align-items: stretch;
+      justify-content: space-between;
+      border-bottom: 1px solid #d0d8e0;
+      padding: 0;
+      margin: 0;
+    }
+    html[data-theme="ds"] .hero-chip {
+      border-radius: 0;
+      background: linear-gradient(180deg, var(--ds-accent-pale) 0%, #ffffff 100%);
+      border: none;
+      border-right: 2px solid #282828;
+      border-bottom: 2px solid #282828;
+      color: var(--ds-accent-dark);
+      font-family: 'DotGothic16', monospace;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      margin-bottom: -1px;
+    }
+    html[data-theme="ds"][data-state="charging"] .hero-chip { color: var(--st-green); }
+    html[data-theme="ds"][data-state="warn"] .hero-chip { color: var(--st-orange); }
+    html[data-theme="ds"][data-state="alert"] .hero-chip { color: var(--st-red); animation: dsBlink 0.65s steps(2, start) infinite; }
+    @keyframes dsBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+    html[data-theme="ds"] .hero-meta {
+      padding: 5px 12px;
+      font-family: 'DotGothic16', monospace;
+      font-size: 0.82rem;
+      color: var(--ds-muted);
+      display: flex;
+      align-items: center;
+    }
+    html[data-theme="ds"] .battery-container {
+      padding: 12px 12px 10px;
+      margin: 0;
+    }
+
+    /* DS Lite Battery HUD (SOC + 3x3 Fill Square + Square Clock + Stepped Bar + Black 3-Stat Bar) */
+    html[data-theme="ds"] .ds-bat-hud {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    .ds-hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ds-hud-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ds-soc-big {
+      font-family: 'Pixelify Sans', 'DotGothic16', monospace;
+      font-size: 3.6rem;
+      font-weight: 700;
+      line-height: 0.88;
+      color: #141414;
+      letter-spacing: -0.02em;
+    }
+    @media (min-width: 1024px) { .ds-soc-big { font-size: 4.3rem; } }
+    .ds-soc-pct { font-size: 1.7rem; color: var(--ds-accent-dark); margin-left: 2px; }
+    html[data-theme="ds"][data-state="warn"] .ds-soc-pct { color: var(--st-orange); }
+    html[data-theme="ds"][data-state="alert"] .ds-soc-big,
+    html[data-theme="ds"][data-state="alert"] .ds-soc-pct { color: var(--st-red); }
+
+    .ds-eta-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .ds-fill-3x3 {
+      width: 24px;
+      height: 24px;
+      border: 2px solid #222;
+      background: #fff;
+      padding: 2px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      flex-shrink: 0;
+    }
+    .ds-fill-3x3 b {
+      display: block;
+      background: var(--ds-accent);
+      opacity: 0.14;
+      animation: dsRise3 1.2s steps(1, end) infinite;
+    }
+    .ds-fill-3x3 b:nth-child(7), .ds-fill-3x3 b:nth-child(8), .ds-fill-3x3 b:nth-child(9) { animation-delay: 0s; }
+    .ds-fill-3x3 b:nth-child(4), .ds-fill-3x3 b:nth-child(5), .ds-fill-3x3 b:nth-child(6) { animation-delay: 0.28s; }
+    .ds-fill-3x3 b:nth-child(1), .ds-fill-3x3 b:nth-child(2), .ds-fill-3x3 b:nth-child(3) { animation-delay: 0.56s; }
+    html[data-theme="ds"][data-state="charging"] .ds-fill-3x3 b { background: var(--st-green); animation-duration: 0.85s; }
+    html[data-theme="ds"][data-state="warn"] .ds-fill-3x3 b { background: var(--st-orange); }
+    html[data-theme="ds"][data-state="alert"] .ds-fill-3x3 b { background: var(--st-red); animation-duration: 0.5s; }
+    @keyframes dsRise3 { 0%, 12% { opacity: 0.14; } 13%, 82% { opacity: 1; } 83%, 100% { opacity: 0.14; } }
+
+    .ds-eta-lbl { font-family: 'Silkscreen', monospace; font-size: 9.5px; color: var(--ds-muted); line-height: 1.2; }
+    .ds-eta-val { font-family: 'DotGothic16', monospace; font-size: 1.25rem; font-weight: 700; color: #181818; line-height: 1.1; }
+
+    /* Iconic Square DS Analog Clock */
+    .ds-clock-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .ds-sq-clock {
+      width: 92px;
+      height: 92px;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, #e2e8ee 1px, transparent 1px),
+        linear-gradient(to bottom, #e2e8ee 1px, transparent 1px);
+      background-size: 12px 12px;
+      border: 2px solid #222;
+    }
+    @media (min-width: 1024px) { .ds-sq-clock { width: 112px; height: 112px; } }
+    .ds-sq-clock svg { width: 100%; height: 100%; display: block; }
+    .ds-sq-date {
+      width: 100%;
+      background: #222;
+      color: #fff;
+      font-family: 'Silkscreen', monospace;
+      font-size: 9.5px;
+      text-align: center;
+      padding: 1px 0;
+    }
+
+    /* Pixel-Stepped Energy Bar */
+    .ds-px-bar {
+      border: 2px solid #222;
+      background: #e8eef4;
+      padding: 3px;
+      height: 22px;
+    }
+    .ds-px-bar-fill {
+      height: 100%;
+      width: 0%;
+      background:
+        repeating-linear-gradient(90deg, transparent 0, transparent 14px, rgba(255,255,255,0.45) 14px, rgba(255,255,255,0.45) 16px),
+        linear-gradient(180deg, var(--ds-accent-light) 0%, var(--ds-accent) 45%, var(--ds-accent-dark) 100%);
+      transition: width 0.35s steps(16, end);
+      position: relative;
+      overflow: hidden;
+    }
+    html[data-theme="ds"][data-state="charging"] .ds-px-bar-fill {
+      background:
+        repeating-linear-gradient(90deg, transparent 0, transparent 14px, rgba(255,255,255,0.45) 14px, rgba(255,255,255,0.45) 16px),
+        linear-gradient(180deg, #86efac 0%, #20b838 50%, #148028 100%);
+    }
+    html[data-theme="ds"][data-state="charging"] .ds-px-bar-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 30px;
+      background: rgba(255,255,255,0.55);
+      animation: dsBarGlint 1.2s steps(14, end) infinite;
+    }
+    @keyframes dsBarGlint { 0% { transform: translateX(-36px); } 100% { transform: translateX(460px); } }
+    html[data-theme="ds"][data-state="warn"] .ds-px-bar-fill {
+      background:
+        repeating-linear-gradient(90deg, transparent 0, transparent 14px, rgba(255,255,255,0.45) 14px, rgba(255,255,255,0.45) 16px),
+        linear-gradient(180deg, #fdba74 0%, #f07818 50%, #c25008 100%);
+    }
+    html[data-theme="ds"][data-state="alert"] .ds-px-bar-fill {
+      background:
+        repeating-linear-gradient(90deg, transparent 0, transparent 14px, rgba(255,255,255,0.45) 14px, rgba(255,255,255,0.45) 16px),
+        linear-gradient(180deg, #fca5a5 0%, #e82828 50%, #a81414 100%);
+    }
+
+    /* Black DS Scanline 3-Stat Telemetry Bar */
+    .ds-black-bar {
+      background: repeating-linear-gradient(0deg, #181818 0px, #181818 2px, #0c0c0c 2px, #0c0c0c 4px);
+      color: #ffffff;
+      border: 2px solid #222;
+      box-shadow: inset 0 0 0 2px #0c0c0c, inset 0 0 0 4px var(--ds-accent);
+      padding: 7px 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    html[data-theme="ds"][data-state="charging"] .ds-black-bar {
+      box-shadow: inset 0 0 0 2px #0c0c0c, inset 0 0 0 4px var(--st-green);
+    }
+    html[data-theme="ds"][data-state="warn"] .ds-black-bar {
+      box-shadow: inset 0 0 0 2px #0c0c0c, inset 0 0 0 4px var(--st-orange);
+    }
+    html[data-theme="ds"][data-state="alert"] .ds-black-bar {
+      box-shadow: inset 0 0 0 2px #0c0c0c, inset 0 0 0 4px var(--st-red);
+      animation: dsAlertBar 0.7s steps(2, start) infinite;
+    }
+    @keyframes dsAlertBar {
+      0%, 100% { box-shadow: inset 0 0 0 2px #0c0c0c, inset 0 0 0 4px #ff3838; }
+      50% { box-shadow: inset 0 0 0 2px #0c0c0c, inset 0 0 0 4px #681010; }
+    }
+    .ds-bb-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0 2px;
+    }
+    .ds-bb-item:last-child { border-right: none; }
+    .ds-bb-lbl { font-family: 'Silkscreen', monospace; font-size: 8.5px; color: var(--ds-accent-light); }
+    html[data-theme="ds"][data-state="charging"] .ds-bb-lbl { color: #86efac; }
+    html[data-theme="ds"][data-state="warn"] .ds-bb-lbl { color: #fdba74; }
+    html[data-theme="ds"][data-state="alert"] .ds-bb-lbl { color: #fca5a5; }
+    .ds-bb-val { font-family: 'DotGothic16', monospace; font-size: 0.92rem; color: #ffffff; white-space: nowrap; }
+
+    /* Input / Output DS Download Play Strip */
+    html[data-theme="ds"] .power-strip {
+      border-top: 2px solid #282828;
+      background: repeating-linear-gradient(0deg, #cfd4da 0px, #cfd4da 2px, #d8dde3 2px, #d8dde3 4px);
+      padding: 10px 12px;
+      margin: 0;
+      gap: 10px;
+    }
+    html[data-theme="ds"] .p-col {
+      background: linear-gradient(180deg, #ffffff 0%, #eaeff4 100%);
+      border: 2px solid #282828;
+      padding: 8px 10px;
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.12);
+    }
+    html[data-theme="ds"] .p-label {
+      font-family: 'Silkscreen', monospace;
+      font-size: 0.65rem;
+      color: var(--ds-muted);
+    }
+    html[data-theme="ds"] .p-val {
+      font-family: 'Pixelify Sans', 'DotGothic16', monospace;
+      color: #141414;
+      font-size: 1.75rem;
+    }
+    html[data-theme="ds"] .p-unit { color: var(--ds-accent-dark); font-family: 'DotGothic16', monospace; }
+    html[data-theme="ds"] .line-indicator { border-radius: 0; height: 4px; }
+
+    /* 4 Pastel-Gradient DS Sidebar Tiles */
+    html[data-theme="ds"] .widgets-grid { gap: 10px; }
+    html[data-theme="ds"] .widget-box {
+      border-radius: 0;
+      border: 2px solid #282828;
+      box-shadow: inset 0 0 0 1px #ffffff, 2px 2px 0 rgba(0, 0, 0, 0.12);
+      padding: 10px 12px;
+    }
+    html[data-theme="ds"] .widget-box:nth-child(1) { background: linear-gradient(180deg, #a8dcff 0%, #ffffff 74%); }
+    html[data-theme="ds"] .widget-box:nth-child(2) { background: linear-gradient(180deg, #a8f0b8 0%, #ffffff 74%); }
+    html[data-theme="ds"] .widget-box:nth-child(3) { background: linear-gradient(180deg, #ffd498 0%, #ffffff 74%); }
+    html[data-theme="ds"] .widget-box:nth-child(4) { background: linear-gradient(180deg, #f8b8e0 0%, #ffffff 74%); }
+    html[data-theme="ds"] .w-icon {
+      border-radius: 0;
+      border: 1.5px solid #282828;
+      background: #ffffff;
+    }
+    html[data-theme="ds"] .w-tag { font-family: 'Silkscreen', monospace; font-size: 0.6rem; color: #384250; }
+    html[data-theme="ds"] .w-title { font-family: 'DotGothic16', monospace; color: #384250; font-size: 0.8rem; }
+    html[data-theme="ds"] .w-value { font-family: 'Pixelify Sans', 'DotGothic16', monospace; color: #101010; }
+    html[data-theme="ds"] .w-value .unit { font-family: 'DotGothic16', monospace; color: #4a5460; }
+
+    /* Chart & History Cards in DS Lite Mode */
+    html[data-theme="ds"] .live-chart-card,
+    html[data-theme="ds"] .st-strip,
+    html[data-theme="ds"] .hist-main {
+      background: #ffffff;
+      border: 2px solid #282828;
+      border-radius: 0;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.14);
+    }
+    html[data-theme="ds"] .chart-title,
+    html[data-theme="ds"] .st-strip-title {
+      font-family: 'DotGothic16', monospace;
+      color: var(--ds-accent-dark);
+    }
+    html[data-theme="ds"] .chart-svg {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, var(--ds-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--ds-grid) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1.5px solid #8894a0;
+    }
+    html[data-theme="ds"] .st-kpi b { font-family: 'Pixelify Sans', 'DotGothic16', monospace; color: #101010; }
+    html[data-theme="ds"] .hf-btn,
+    html[data-theme="ds"] .hist-refresh {
+      border-radius: 0;
+      border: 2px solid #282828;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e8ec 100%);
+      color: #181818;
+      font-family: 'DotGothic16', monospace;
+    }
+    html[data-theme="ds"] .hf-btn.active {
+      background: linear-gradient(180deg, var(--ds-accent-light) 0%, var(--ds-accent) 100%);
+      color: #ffffff;
+    }
+    html[data-theme="ds"] .session-row {
+      border-radius: 0;
+      border: 2px solid #282828;
+      background: #ffffff;
+      color: #181818;
+    }
+    html[data-theme="ds"] .disconnected-banner {
+      border-radius: 0;
+      border: 2px solid #b81414;
+      background: #fff0f0;
+      color: #881010;
+    }
+    html[data-theme="ds"] .app-footer {
+      border-top: 2px solid #282828;
+      background: linear-gradient(180deg, #f4f6f8 0%, #dce1e7 100%);
+      color: #48525e;
+      padding: 10px 14px;
+      margin-top: 16px;
+    }
+    html[data-theme="ds"] .lock-card,
+    html[data-theme="ds"] .modal-box {
+      border-radius: 0;
+      border: 2px solid #282828;
+      background: #ffffff;
+      color: #181818;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.22);
+    }
+    html[data-theme="ds"] .lock-title { color: #181818; font-family: 'DotGothic16', monospace; }
+    html[data-theme="ds"] .f-input {
+      border-radius: 0;
+      border: 2px solid #282828;
+      background: #f8fbff;
+      color: #181818;
+    }
+    html[data-theme="ds"] .f-btn {
+      border-radius: 0;
+      border: 2px solid #282828;
+      background: linear-gradient(180deg, var(--ds-accent-light) 0%, var(--ds-accent) 100%);
+      color: #ffffff;
+    }
+    html[data-theme="ds"] .theme-menu {
+      border-radius: 0;
+      border: 2px solid #282828;
+      background: #ffffff;
+      color: #181818;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.22);
+    }
+    html[data-theme="ds"] .tm-head { color: var(--ds-accent-dark); border-bottom-color: #d0d8e0; }
+    html[data-theme="ds"] .tm-close { color: #181818; }
+    html[data-theme="ds"] .tm-item {
+      border-radius: 0;
+      border: 2px solid #b0bcc8;
+      background: #f8fbff;
+      color: #181818;
+    }
+    html[data-theme="ds"] .tm-item.active {
+      border-color: #282828;
+      background: var(--ds-accent-pale);
+    }
+    html[data-theme="ds"] .tm-desc { color: #5a6470; }
+    html[data-theme="ds"] .tm-check { color: var(--ds-accent-dark); }
+    html[data-theme="ds"] .tm-ds-colors { border-top-color: #d0d8e0; }
+    html[data-theme="ds"] .tm-ds-head { color: #181818; }
   </style>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
@@ -1192,8 +1866,43 @@
       </div>
       <span class="last-sync" id="last-sync"></span>
     </div>
-    <div class="hdr-actions"><div class="settings-btn" id="btn-theme" title="Cambiar tema (PS3 / EcoFlow)" onclick="if(window.togglePanelTheme)togglePanelTheme()">🎨</div><div class="settings-btn" id="btn-push" title="Avisos en el móvil">🔔</div><div class="settings-btn" id="btn-settings" title="Ajustes">⚙️</div></div>
+    <div class="hdr-right">
+      <div class="settings-btn" id="btn-theme" title="Cambiar tema" onclick="toggleThemeMenu(event)">🎨</div>
+      <div class="settings-btn" id="btn-push" title="Avisos en el móvil">🔔</div><div class="settings-btn" id="btn-settings" title="Ajustes">⚙️</div>
+    </div>
   </header>
+
+  <!-- Mini menú desplegable de temas + 16 colores DS Lite -->
+  <div class="theme-menu" id="theme-menu" role="dialog" aria-label="Selector de tema">
+    <div class="tm-head">
+      <span>🎨 TEMA DEL PANEL</span>
+      <button type="button" class="tm-close" onclick="closeThemeMenu()">✕</button>
+    </div>
+    <div class="tm-list">
+      <button type="button" class="tm-item" id="tm-opt-ecoflow" onclick="setPanelTheme('ecoflow')">
+        <span class="tm-dot tm-dot-eco"></span>
+        <span class="tm-meta"><span class="tm-name">EcoFlow OLED</span><span class="tm-desc">Negro puro clásico (por defecto)</span></span>
+        <span class="tm-check">✓</span>
+      </button>
+      <button type="button" class="tm-item" id="tm-opt-ps3" onclick="setPanelTheme('ps3')">
+        <span class="tm-dot tm-dot-ps3"></span>
+        <span class="tm-meta"><span class="tm-name">PS3 XMB</span><span class="tm-desc">Ondas reactivas y vidrio</span></span>
+        <span class="tm-check">✓</span>
+      </button>
+      <button type="button" class="tm-item" id="tm-opt-ds" onclick="setPanelTheme('ds')">
+        <span class="tm-dot tm-dot-ds"></span>
+        <span class="tm-meta"><span class="tm-name">DS Lite</span><span class="tm-desc">Firmware DS + 16 colores</span></span>
+        <span class="tm-check">✓</span>
+      </button>
+    </div>
+    <div class="tm-ds-colors" id="tm-ds-colors">
+      <div class="tm-ds-head">
+        <span>★ Color favorito DS</span>
+        <span id="tm-ds-color-name">Celeste DS</span>
+      </div>
+      <div class="tm-swatches" id="tm-ds-swatches"></div>
+    </div>
+  </div>
 
   <!-- Curva Sutil Ambiental -->
   <svg class="ambient-wave" viewBox="0 0 500 150" fill="none">
@@ -1583,6 +2292,69 @@
           <div class="ps3-bar-fill" id="ps3-bar-fill"></div>
         </div>
       </div>
+
+      <!-- HUD auténtico Nintendo DS Lite (visible solo en data-theme="ds") -->
+      <div class="ds-bat-hud">
+        <div class="ds-hud-top">
+          <div class="ds-hud-left">
+            <div class="ds-soc-big"><span id="ds-soc-num">--</span><span class="ds-soc-pct">%</span></div>
+            <div class="ds-eta-row">
+              <div class="ds-fill-3x3" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+              <div>
+                <div class="ds-eta-lbl" id="ds-eta-lbl">AUTONOMÍA</div>
+                <div class="ds-eta-val" id="ds-eta-val">--h --m</div>
+              </div>
+            </div>
+          </div>
+          <div class="ds-clock-wrap">
+            <div class="ds-sq-clock">
+              <svg viewBox="0 0 120 120" aria-label="Reloj Nintendo DS Lite">
+                <g fill="#a6b0ba">
+                  <rect x="49" y="8" width="4" height="16"/><rect x="47" y="10" width="2" height="2"/>
+                  <rect x="57" y="8" width="12" height="4"/><rect x="65" y="12" width="4" height="4"/>
+                  <rect x="57" y="14" width="12" height="4"/><rect x="57" y="18" width="4" height="4"/>
+                  <rect x="57" y="20" width="12" height="4"/>
+                  <rect x="98" y="52" width="12" height="4"/><rect x="106" y="56" width="4" height="4"/>
+                  <rect x="100" y="58" width="10" height="4"/><rect x="106" y="62" width="4" height="4"/>
+                  <rect x="98" y="64" width="12" height="4"/>
+                  <rect x="54" y="96" width="12" height="4"/><rect x="54" y="100" width="4" height="12"/>
+                  <rect x="54" y="102" width="12" height="4"/><rect x="62" y="106" width="4" height="6"/>
+                  <rect x="54" y="108" width="12" height="4"/>
+                  <rect x="10" y="52" width="12" height="4"/><rect x="10" y="56" width="4" height="4"/>
+                  <rect x="18" y="56" width="4" height="12"/><rect x="10" y="58" width="12" height="4"/>
+                  <rect x="10" y="64" width="12" height="4"/>
+                  <rect x="82" y="14" width="5" height="5"/><rect x="101" y="33" width="5" height="5"/>
+                  <rect x="101" y="82" width="5" height="5"/><rect x="82" y="101" width="5" height="5"/>
+                  <rect x="33" y="101" width="5" height="5"/><rect x="14" y="82" width="5" height="5"/>
+                  <rect x="14" y="33" width="5" height="5"/><rect x="33" y="14" width="5" height="5"/>
+                </g>
+                <line id="ds-h-hr"  x1="60" y1="60" x2="60" y2="30" stroke="#384048" stroke-width="5"/>
+                <line id="ds-h-min" x1="60" y1="60" x2="60" y2="18" stroke="#505862" stroke-width="3.5"/>
+                <line id="ds-h-sec" x1="60" y1="72" x2="60" y2="16" stroke="var(--ds-accent)" stroke-width="2.2"/>
+                <rect x="57" y="57" width="6" height="6" fill="#222"/>
+              </svg>
+            </div>
+            <div class="ds-sq-date" id="ds-cal-date">--/--/--</div>
+          </div>
+        </div>
+        <div class="ds-px-bar">
+          <div class="ds-px-bar-fill" id="ds-bar-fill"></div>
+        </div>
+        <div class="ds-black-bar">
+          <div class="ds-bb-item">
+            <span class="ds-bb-lbl">VOLTAJE</span>
+            <span class="ds-bb-val" id="ds-bb-v">-- V</span>
+          </div>
+          <div class="ds-bb-item">
+            <span class="ds-bb-lbl">CORRIENTE</span>
+            <span class="ds-bb-val" id="ds-bb-a">-- A</span>
+          </div>
+          <div class="ds-bb-item">
+            <span class="ds-bb-lbl">RESTANTE</span>
+            <span class="ds-bb-val" id="ds-bb-ah">-- Ah</span>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Power Strip: Input vs Output -->
@@ -1723,15 +2495,20 @@
       <h3 style="font-size:0.9rem; margin-bottom:4px;">🎨 Apariencia del panel</h3>
       <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:2px;">Se guarda en este dispositivo (no requiere contraseña).</p>
       <div class="theme-picker">
-        <button type="button" class="theme-opt" id="theme-opt-ps3" onclick="setPanelTheme('ps3')">
-          <div class="theme-swatch swatch-ps3"></div>
-          <span class="theme-name">PS3 XMB</span>
-          <span class="theme-desc">Ondas reactivas y vidrio</span>
-        </button>
         <button type="button" class="theme-opt" id="theme-opt-ecoflow" onclick="setPanelTheme('ecoflow')">
           <div class="theme-swatch swatch-eco"></div>
           <span class="theme-name">EcoFlow OLED</span>
-          <span class="theme-desc">Negro puro clásico</span>
+          <span class="theme-desc">Negro puro</span>
+        </button>
+        <button type="button" class="theme-opt" id="theme-opt-ps3" onclick="setPanelTheme('ps3')">
+          <div class="theme-swatch swatch-ps3"></div>
+          <span class="theme-name">PS3 XMB</span>
+          <span class="theme-desc">Ondas y vidrio</span>
+        </button>
+        <button type="button" class="theme-opt" id="theme-opt-ds" onclick="setPanelTheme('ds')">
+          <div class="theme-swatch swatch-ds"></div>
+          <span class="theme-name">DS Lite</span>
+          <span class="theme-desc">16 colores DS</span>
         </button>
       </div>
     </div>
@@ -1868,6 +2645,10 @@ function updateUI(d) {
     const ps3Bar = document.getElementById('ps3-bar-fill');
     if (ps3Num) ps3Num.textContent = String(Math.round(soc));
     if (ps3Bar) ps3Bar.style.width = soc.toFixed(1) + '%';
+    const dsNum = document.getElementById('ds-soc-num');
+    const dsBar = document.getElementById('ds-bar-fill');
+    if (dsNum) dsNum.textContent = String(Math.round(soc));
+    if (dsBar) dsBar.style.width = soc.toFixed(1) + '%';
     window.lastSocPct = soc;
     if (typeof window.syncPs3State === 'function') {
       const pwrW = Math.abs(Number(d.power_w || 0));
@@ -1879,9 +2660,15 @@ function updateUI(d) {
 
     // Tiempo Restante
     const rem = d.remaining_time || {};
-    document.getElementById('time-h').textContent = String(rem.hours || 0).padStart(2, '0');
-    document.getElementById('time-m').textContent = String(rem.mins || 0).padStart(2, '0');
+    const rh = String(rem.hours || 0).padStart(2, '0');
+    const rm = String(rem.mins || 0).padStart(2, '0');
+    document.getElementById('time-h').textContent = rh;
+    document.getElementById('time-m').textContent = rm;
     document.getElementById('time-label').textContent = rem.label || 'Tiempo Restante';
+    const dsEtaL = document.getElementById('ds-eta-lbl');
+    const dsEtaV = document.getElementById('ds-eta-val');
+    if (dsEtaL) dsEtaL.textContent = d.charging ? 'CARGA COMPLETA' : 'AUTONOMÍA';
+    if (dsEtaV) dsEtaV.textContent = `${rem.hours || 0}h ${rm}m`;
 
     const light = document.getElementById('time-icon');
     if (d.discharging) {
@@ -1915,7 +2702,8 @@ function updateUI(d) {
     }
 
     // Widgets
-    document.getElementById('val-v').textContent = Number(d.voltage_v).toFixed(2);
+    const vStr = Number(d.voltage_v).toFixed(2);
+    document.getElementById('val-v').textContent = vStr;
     // El BMS da la corriente con signo (negativa = descarga): se muestra el valor
     // y el sentido va en la etiqueta, con el mismo umbral que el resto del sistema.
     const cur = Number(d.current_a || 0);
@@ -1926,6 +2714,12 @@ function updateUI(d) {
     else                { tagCurr.textContent = 'REPOSO';      tagCurr.style.color = ''; }
     document.getElementById('val-t').textContent = Number(d.temp1_c || 0).toFixed(1);
     document.getElementById('val-cyc').textContent = d.cycles || 0;
+    const dsV = document.getElementById('ds-bb-v');
+    const dsA = document.getElementById('ds-bb-a');
+    const dsAh = document.getElementById('ds-bb-ah');
+    if (dsV) dsV.textContent = Number(d.voltage_v).toFixed(1) + ' V';
+    if (dsA) dsA.textContent = (cur > 0.05 ? '+' : '') + cur.toFixed(1) + ' A';
+    if (dsAh) dsAh.textContent = (soc).toFixed(1) + ' Ah';
 
   } else {
     // ESTADO DESCONECTADO REAL (Sin batería enchufada)
@@ -1954,6 +2748,16 @@ function updateUI(d) {
     const ps3BarOff = document.getElementById('ps3-bar-fill');
     if (ps3NumOff) ps3NumOff.textContent = '--';
     if (ps3BarOff) ps3BarOff.style.width = '0%';
+    const dsNumOff = document.getElementById('ds-soc-num');
+    const dsBarOff = document.getElementById('ds-bar-fill');
+    if (dsNumOff) dsNumOff.textContent = '--';
+    if (dsBarOff) dsBarOff.style.width = '0%';
+    const dsEtaVOff = document.getElementById('ds-eta-val');
+    if (dsEtaVOff) dsEtaVOff.textContent = '--h --m';
+    ['ds-bb-v','ds-bb-a','ds-bb-ah'].forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = ['-- V','-- A','-- Ah'][i];
+    });
     if (typeof window.syncPs3State === 'function') window.syncPs3State('normal');
     document.getElementById('time-h').textContent = '--';
     document.getElementById('time-m').textContent = '--';
@@ -2480,28 +3284,140 @@ function connectLive() {
     rebuildGradients();
   };
 
+  const DS_COLORS = [
+    { id: 'celeste',  name: 'Celeste DS',   accent: '#38a0f0', dark: '#1868b0', light: '#9cd4ff', pale: '#e8f5ff' },
+    { id: 'grafito',  name: 'Grafito',      accent: '#788492', dark: '#48525e', light: '#c0cad4', pale: '#f0f3f6' },
+    { id: 'marron',   name: 'Marrón',       accent: '#b06830', dark: '#784018', light: '#e8b488', pale: '#fcf2e8' },
+    { id: 'rojo',     name: 'Rojo',         accent: '#e83838', dark: '#a81818', light: '#ffa0a0', pale: '#fff0f0' },
+    { id: 'rosa',     name: 'Rosa',         accent: '#f068a8', dark: '#b83070', light: '#ffb8dc', pale: '#fff0f8' },
+    { id: 'naranja',  name: 'Naranja',      accent: '#f08020', dark: '#b85008', light: '#ffc88c', pale: '#fff5e8' },
+    { id: 'amarillo', name: 'Amarillo',     accent: '#d8a810', dark: '#987004', light: '#ffe680', pale: '#fffce8' },
+    { id: 'lima',     name: 'Verde Lima',   accent: '#78c420', dark: '#4c880c', light: '#c4f088', pale: '#f4fce8' },
+    { id: 'verde',    name: 'Verde DS',     accent: '#20b048', dark: '#10782c', light: '#90e8a8', pale: '#ecfdf0' },
+    { id: 'bosque',   name: 'Verde Bosque', accent: '#188860', dark: '#0c5c40', light: '#84d8b8', pale: '#ecfaf4' },
+    { id: 'turquesa', name: 'Turquesa',     accent: '#18b0c0', dark: '#0c7888', light: '#8ce8f2', pale: '#ecfcff' },
+    { id: 'azul',     name: 'Azul Marino',  accent: '#3060d0', dark: '#183890', light: '#9cb8f8', pale: '#eef4ff' },
+    { id: 'indigo',   name: 'Índigo',       accent: '#6850e0', dark: '#442ca8', light: '#b8a8ff', pale: '#f4f0ff' },
+    { id: 'purpura',  name: 'Púrpura',      accent: '#a440d0', dark: '#702098', light: '#dca0f8', pale: '#faf0ff' },
+    { id: 'magenta',  name: 'Magenta',      accent: '#dc3888', dark: '#9c1c5c', light: '#f8a0cc', pale: '#fff0f8' },
+    { id: 'onyx',     name: 'Onyx',         accent: '#384250', dark: '#182028', light: '#909ca8', pale: '#edf0f4' },
+  ];
+  const DS_COLOR_KEY = 'bms-ds-color';
+  let dsClockTimer = 0;
+
+  function updateDsClock() {
+    if (document.documentElement.getAttribute('data-theme') !== 'ds') return;
+    const now = new Date();
+    const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mo = String(now.getMonth() + 1).padStart(2, '0');
+    const yy = String(now.getFullYear()).slice(-2);
+    const dt = document.getElementById('ds-cal-date');
+    if (dt) dt.textContent = `${dd}/${mo}/${yy}`;
+    const hr = document.getElementById('ds-h-hr');
+    const mn = document.getElementById('ds-h-min');
+    const sc = document.getElementById('ds-h-sec');
+    if (hr) hr.setAttribute('transform', `rotate(${((h % 12) + m / 60) * 30} 60 60)`);
+    if (mn) mn.setAttribute('transform', `rotate(${(m + s / 60) * 6} 60 60)`);
+    if (sc) sc.setAttribute('transform', `rotate(${s * 6} 60 60)`);
+  }
+
+  function ensureDsClock() {
+    if (document.documentElement.getAttribute('data-theme') === 'ds' && !document.hidden) {
+      updateDsClock();
+      if (!dsClockTimer) dsClockTimer = setInterval(updateDsClock, 1000);
+    } else if (dsClockTimer) {
+      clearInterval(dsClockTimer);
+      dsClockTimer = 0;
+    }
+  }
+
+  window.setDsColor = function (id) {
+    const c = DS_COLORS.find(x => x.id === id) || DS_COLORS[0];
+    const r = document.documentElement.style;
+    r.setProperty('--ds-accent', c.accent);
+    r.setProperty('--ds-accent-dark', c.dark);
+    r.setProperty('--ds-accent-light', c.light);
+    r.setProperty('--ds-accent-pale', c.pale);
+    const lbl = document.getElementById('tm-ds-color-name');
+    if (lbl) lbl.textContent = c.name;
+    document.querySelectorAll('.tm-swatch').forEach(b => b.classList.toggle('active', b.dataset.id === c.id));
+    try { localStorage.setItem(DS_COLOR_KEY, c.id); } catch (e) {}
+  };
+
+  function renderDsSwatches() {
+    const host = document.getElementById('tm-ds-swatches');
+    if (!host || host.children.length) return;
+    DS_COLORS.forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tm-swatch';
+      b.dataset.id = c.id;
+      b.title = c.name;
+      b.style.background = c.accent;
+      b.onclick = () => window.setDsColor(c.id);
+      host.appendChild(b);
+    });
+  }
+
+  window.toggleThemeMenu = function (ev) {
+    if (ev) ev.stopPropagation();
+    const m = document.getElementById('theme-menu');
+    if (m) m.classList.toggle('open');
+  };
+  window.closeThemeMenu = function () {
+    const m = document.getElementById('theme-menu');
+    if (m) m.classList.remove('open');
+  };
+
   window.setPanelTheme = function (theme) {
-    const t = (theme === 'ecoflow') ? 'ecoflow' : 'ps3';
+    const t = (theme === 'ps3' || theme === 'ds') ? theme : 'ecoflow';
     document.documentElement.setAttribute('data-theme', t);
-    const oPs3 = document.getElementById('theme-opt-ps3');
-    const oEco = document.getElementById('theme-opt-ecoflow');
-    if (oPs3) oPs3.classList.toggle('active', t === 'ps3');
-    if (oEco) oEco.classList.toggle('active', t === 'ecoflow');
+    ['ecoflow', 'ps3', 'ds'].forEach(k => {
+      const mOpt = document.getElementById('theme-opt-' + k);
+      const pOpt = document.getElementById('tm-opt-' + k);
+      if (mOpt) mOpt.classList.toggle('active', t === k);
+      if (pOpt) pOpt.classList.toggle('active', t === k);
+    });
+    const dsColors = document.getElementById('tm-ds-colors');
+    if (dsColors) dsColors.classList.toggle('show', t === 'ds');
     try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
     ensureWavesRunning();
+    ensureDsClock();
   };
 
-  window.togglePanelTheme = function () {
-    const cur = document.documentElement.getAttribute('data-theme') || 'ps3';
-    window.setPanelTheme(cur === 'ps3' ? 'ecoflow' : 'ps3');
+  window.togglePanelTheme = function (ev) {
+    window.toggleThemeMenu(ev);
   };
+
+  document.addEventListener('click', (e) => {
+    const m = document.getElementById('theme-menu');
+    const b = document.getElementById('btn-theme');
+    if (m && m.classList.contains('open') && !m.contains(e.target) && (!b || !b.contains(e.target))) {
+      m.classList.remove('open');
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.closeThemeMenu(); });
+  document.addEventListener('pointerdown', (e) => {
+    if (document.documentElement.getAttribute('data-theme') !== 'ds') return;
+    const ring = document.createElement('span');
+    ring.className = 'ds-stylus-ring';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+    document.body.appendChild(ring);
+    setTimeout(() => ring.remove(), 380);
+  });
 
   window.addEventListener('resize', resizeWaves);
-  document.addEventListener('visibilitychange', ensureWavesRunning);
+  document.addEventListener('visibilitychange', () => { ensureWavesRunning(); ensureDsClock(); });
+  renderDsSwatches();
+  let savedDsColor = 'celeste';
+  try { savedDsColor = localStorage.getItem(DS_COLOR_KEY) || 'celeste'; } catch (e) {}
+  window.setDsColor(savedDsColor);
   let initial = 'ecoflow';
   try {
     const saved = localStorage.getItem(THEME_KEY);
-    if (saved === 'ecoflow' || saved === 'ps3') initial = saved;
+    if (saved === 'ecoflow' || saved === 'ps3' || saved === 'ds') initial = saved;
   } catch (e) {}
   document.documentElement.setAttribute('data-state', 'normal');
   window.setPanelTheme(initial);
