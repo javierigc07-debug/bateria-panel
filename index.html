@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Baterías</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     /* ═══════════════════════════════════════════════════════════════
        RESET & VARIABLES — ECOFLOW PURE OLED THEME
@@ -781,6 +782,310 @@
 
       .app-footer { margin-top: 10px; padding-top: 8px; }
     }
+
+    /* ═══════════════════════════════════════════════════════════════
+       TEMA PS3 XMB — RESKIN SELECTIVO (PERSISTIDO EN LOCALSTORAGE)
+    ═══════════════════════════════════════════════════════════════ */
+    .ps3-backdrop,
+    .ps3-bat-hud { display: none; }
+
+    /* Selector de tema dentro de Configuración (visible en ambos temas) */
+    .theme-section {
+      margin-bottom: 18px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+    }
+    .theme-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .theme-opt {
+      text-align: left;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #fff;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+    .theme-opt:hover { border-color: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
+    .theme-opt.active {
+      border-color: var(--green-glow);
+      background: rgba(0, 255, 136, 0.10);
+    }
+    .theme-swatch {
+      height: 24px;
+      border-radius: 6px;
+      margin-bottom: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .swatch-ps3 { background: radial-gradient(circle at 28% 35%, #2472b8 0%, #0a2542 60%, #040d18 100%); }
+    .swatch-eco { background: linear-gradient(135deg, #000000 0%, #12161c 75%, #00ff88 100%); }
+    .theme-name { display: block; font-size: 0.84rem; font-weight: 700; }
+    .theme-desc { display: block; font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Overrides cuando está activo el tema PS3 XMB */
+    html[data-theme="ps3"] {
+      --ps3-bg-top: #091e34;
+      --ps3-bg-mid: #134475;
+      --ps3-bg-bot: #050f1a;
+      --ps3-surface: rgba(8, 22, 42, 0.38);
+      --ps3-surface-strong: rgba(7, 18, 34, 0.76);
+      --ps3-border: rgba(150, 210, 255, 0.17);
+      --ps3-border-hi: rgba(150, 210, 255, 0.36);
+      --ps3-accent: #68d0ff;
+      --ps3-accent-dim: rgba(104, 208, 255, 0.20);
+      --ps3-blur: blur(18px) saturate(135%);
+
+      --card-bg: var(--ps3-surface);
+      --card-bg-sub: rgba(10, 26, 48, 0.48);
+      --card-border: var(--ps3-border);
+      --text-muted: rgba(188, 218, 248, 0.72);
+      --text-dim: rgba(164, 198, 232, 0.50);
+    }
+    html[data-theme="ps3"][data-state="charging"] {
+      --ps3-bg-top: #062130;
+      --ps3-bg-mid: #0d526e;
+      --ps3-bg-bot: #030e17;
+      --ps3-accent: #5ee39a;
+      --ps3-accent-dim: rgba(94, 227, 154, 0.20);
+    }
+    html[data-theme="ps3"][data-state="warn"] {
+      --ps3-bg-top: #261406;
+      --ps3-bg-mid: #61320b;
+      --ps3-bg-bot: #120802;
+      --ps3-surface: rgba(34, 18, 6, 0.40);
+      --ps3-surface-strong: rgba(28, 14, 4, 0.80);
+      --ps3-border: rgba(255, 194, 118, 0.20);
+      --ps3-border-hi: rgba(255, 194, 118, 0.38);
+      --ps3-accent: #ffb84d;
+      --ps3-accent-dim: rgba(255, 184, 77, 0.22);
+      --text-muted: rgba(244, 210, 170, 0.74);
+      --text-dim: rgba(224, 184, 138, 0.52);
+    }
+    html[data-theme="ps3"][data-state="alert"] {
+      --ps3-bg-top: #29070d;
+      --ps3-bg-mid: #6b1320;
+      --ps3-bg-bot: #120205;
+      --ps3-surface: rgba(38, 8, 14, 0.42);
+      --ps3-surface-strong: rgba(30, 6, 10, 0.82);
+      --ps3-border: rgba(255, 130, 145, 0.24);
+      --ps3-border-hi: rgba(255, 130, 145, 0.44);
+      --ps3-accent: #ff5c6c;
+      --ps3-accent-dim: rgba(255, 92, 108, 0.24);
+      --text-muted: rgba(246, 194, 202, 0.76);
+      --text-dim: rgba(226, 166, 176, 0.54);
+    }
+
+    html[data-theme="ps3"] body {
+      background: #050f1a !important;
+      background-image: none !important;
+      font-family: "Outfit", "Segoe UI", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    html[data-theme="ps3"] .ps3-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    html[data-theme="ps3"] #ps3-bg-gradient {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 24% 22%, var(--ps3-bg-mid) 0%, var(--ps3-bg-top) 54%, var(--ps3-bg-bot) 100%);
+      transition: background 0.9s ease;
+    }
+    html[data-theme="ps3"] #ps3-waves {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    html[data-theme="ps3"] #ps3-bg-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.36) 100%);
+    }
+
+    html[data-theme="ps3"] .ambient-wave { display: none !important; }
+    html[data-theme="ps3"] .app-viewport {
+      background: transparent !important;
+      z-index: 2;
+    }
+    html[data-theme="ps3"] .device-name,
+    html[data-theme="ps3"] .time-digits,
+    html[data-theme="ps3"] .p-val,
+    html[data-theme="ps3"] .w-value,
+    html[data-theme="ps3"] .st-kpi b,
+    html[data-theme="ps3"] .ev-dur,
+    html[data-theme="ps3"] .m-title {
+      font-family: "Chakra Petch", "Outfit", sans-serif;
+    }
+
+    html[data-theme="ps3"] .settings-btn,
+    html[data-theme="ps3"] .tabs-nav,
+    html[data-theme="ps3"] .widget-box,
+    html[data-theme="ps3"] .live-chart-card,
+    html[data-theme="ps3"] .st-strip,
+    html[data-theme="ps3"] .ev-group,
+    html[data-theme="ps3"] .disconnected-banner,
+    html[data-theme="ps3"] .lock-card,
+    html[data-theme="ps3"] .lock-brand .lock-ico {
+      background: var(--ps3-surface);
+      backdrop-filter: var(--ps3-blur);
+      -webkit-backdrop-filter: var(--ps3-blur);
+      border-color: var(--ps3-border);
+      box-shadow: 0 12px 32px rgba(0, 6, 16, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    html[data-theme="ps3"] .modal-box {
+      background: var(--ps3-surface-strong);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border-color: var(--ps3-border-hi);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    html[data-theme="ps3"] .tab-btn.active {
+      background: var(--ps3-accent-dim);
+      border: 1px solid var(--ps3-border-hi);
+      color: #fff;
+    }
+    html[data-theme="ps3"] .theme-opt.active {
+      border-color: var(--ps3-accent);
+      background: var(--ps3-accent-dim);
+    }
+    html[data-theme="ps3"] .w-icon {
+      background: var(--ps3-accent-dim);
+      border: 1px solid var(--ps3-border);
+    }
+    html[data-theme="ps3"] .hero-chip {
+      background: var(--ps3-accent-dim);
+      border-color: var(--ps3-border-hi);
+      color: var(--ps3-accent);
+    }
+    html[data-theme="ps3"] .st-kpi {
+      background: rgba(0, 8, 18, 0.30);
+      border-color: var(--ps3-border);
+    }
+    html[data-theme="ps3"] .st-kpi b { color: var(--ps3-accent); }
+    html[data-theme="ps3"] .f-btn {
+      background: var(--ps3-accent);
+      color: #04101c;
+    }
+    html[data-theme="ps3"] .f-input {
+      background: rgba(0, 8, 18, 0.42);
+      border-color: var(--ps3-border);
+    }
+
+    /* Batería minimalista PS3 HUD (sustituye los SVGs solo en tema PS3) */
+    html[data-theme="ps3"] .battery-container {
+      height: auto !important;
+      margin: 6px 0 18px !important;
+      display: block !important;
+    }
+    html[data-theme="ps3"] .battery-svg,
+    html[data-theme="ps3"] .battery-svg-desktop,
+    html[data-theme="ps3"] .soc-pointer-wrap { display: none !important; }
+
+    html[data-theme="ps3"] .ps3-bat-hud {
+      display: block;
+      width: 100%;
+    }
+    .ps3-soc-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .ps3-soc-big {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    .ps3-soc-num {
+      font-family: "Chakra Petch", sans-serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      color: #fff;
+      text-shadow: 0 6px 22px rgba(0, 6, 16, 0.52);
+    }
+    .ps3-soc-pct {
+      font-family: "Chakra Petch", sans-serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ps3-accent);
+    }
+    .ps3-soc-sub {
+      font-family: "Chakra Petch", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+    .ps3-bar-track {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+    }
+    .ps3-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(104, 208, 255, 0.55) 0%, #68d0ff 72%, #d8f6ff 100%);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
+    }
+    html[data-theme="ps3"][data-state="charging"] .ps3-bar-fill {
+      background: linear-gradient(90deg, rgba(46, 204, 134, 0.6) 0%, #5ee39a 72%, #d4ffea 100%);
+      animation: ps3-charge-pulse 2.2s ease-in-out infinite;
+    }
+    html[data-theme="ps3"][data-state="warn"] .ps3-bar-fill {
+      background: linear-gradient(90deg, rgba(217, 114, 20, 0.65) 0%, #ffb84d 72%, #ffebc6 100%);
+    }
+    html[data-theme="ps3"][data-state="alert"] .ps3-bar-fill {
+      background: linear-gradient(90deg, rgba(200, 38, 56, 0.70) 0%, #ff5c6c 72%, #ffd4da 100%);
+    }
+    @keyframes ps3-charge-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+
+    /* Móvil PS3: Hero flotando sobre las ondas, Power Strip en vidrio */
+    @media (max-width: 1023px) {
+      html[data-theme="ps3"] .live-hero {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 4px 2px 10px;
+      }
+      html[data-theme="ps3"] .power-strip {
+        padding: 12px 16px;
+        border-radius: 16px;
+        border: 1px solid var(--ps3-border);
+        background: var(--ps3-surface);
+        backdrop-filter: var(--ps3-blur);
+        -webkit-backdrop-filter: var(--ps3-blur);
+        margin-bottom: 14px;
+      }
+      html[data-theme="ps3"] .ps3-soc-num { font-size: 4.8rem; }
+    }
+    @media (min-width: 1024px) {
+      html[data-theme="ps3"] .live-hero {
+        background: var(--ps3-surface);
+        backdrop-filter: var(--ps3-blur);
+        -webkit-backdrop-filter: var(--ps3-blur);
+        border-color: var(--ps3-border);
+        box-shadow: 0 14px 36px rgba(0, 6, 16, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      html[data-theme="ps3"] .ps3-soc-num { font-size: 5.1rem; }
+      html[data-theme="ps3"] .ps3-bar-track { height: 14px; }
+    }
   </style>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
@@ -798,6 +1103,8 @@
     body.locked .app-viewport { display: none !important; }
     .lock-screen { display: none; }
     body.locked .lock-screen {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -865,6 +1172,13 @@
 </div>
 
 
+<!-- Fondo vivo PS3 XMB (activo solo cuando data-theme="ps3") -->
+<div class="ps3-backdrop" aria-hidden="true">
+  <div id="ps3-bg-gradient"></div>
+  <canvas id="ps3-waves"></canvas>
+  <div id="ps3-bg-vignette"></div>
+</div>
+
 <div class="app-viewport">
 
   <!-- Header -->
@@ -878,7 +1192,7 @@
       </div>
       <span class="last-sync" id="last-sync"></span>
     </div>
-    <div class="hdr-actions"><div class="settings-btn" id="btn-push" title="Avisos en el móvil">🔔</div><div class="settings-btn" id="btn-settings" title="Ajustes">⚙️</div></div>
+    <div class="hdr-actions"><div class="settings-btn" id="btn-theme" title="Cambiar tema (PS3 / EcoFlow)" onclick="if(window.togglePanelTheme)togglePanelTheme()">🎨</div><div class="settings-btn" id="btn-push" title="Avisos en el móvil">🔔</div><div class="settings-btn" id="btn-settings" title="Ajustes">⚙️</div></div>
   </header>
 
   <!-- Curva Sutil Ambiental -->
@@ -1255,6 +1569,20 @@
         <div class="soc-pointer-arrow"></div>
         <div class="soc-pointer-text" id="soc-val">--%</div>
       </div>
+
+      <!-- Indicador minimalista para tema PS3 XMB -->
+      <div class="ps3-bat-hud">
+        <div class="ps3-soc-row">
+          <div class="ps3-soc-big">
+            <span class="ps3-soc-num" id="ps3-soc-num">--</span>
+            <span class="ps3-soc-pct">%</span>
+          </div>
+          <span class="ps3-soc-sub">16S · 51.2V · 100Ah</span>
+        </div>
+        <div class="ps3-bar-track">
+          <div class="ps3-bar-fill" id="ps3-bar-fill"></div>
+        </div>
+      </div>
     </div>
 
     <!-- Power Strip: Input vs Output -->
@@ -1391,6 +1719,23 @@
       <button class="m-close" onclick="closeModal()">✕</button>
     </div>
 
+    <div class="theme-section">
+      <h3 style="font-size:0.9rem; margin-bottom:4px;">🎨 Apariencia del panel</h3>
+      <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:2px;">Se guarda en este dispositivo (no requiere contraseña).</p>
+      <div class="theme-picker">
+        <button type="button" class="theme-opt" id="theme-opt-ps3" onclick="setPanelTheme('ps3')">
+          <div class="theme-swatch swatch-ps3"></div>
+          <span class="theme-name">PS3 XMB</span>
+          <span class="theme-desc">Ondas reactivas y vidrio</span>
+        </button>
+        <button type="button" class="theme-opt" id="theme-opt-ecoflow" onclick="setPanelTheme('ecoflow')">
+          <div class="theme-swatch swatch-eco"></div>
+          <span class="theme-name">EcoFlow OLED</span>
+          <span class="theme-desc">Negro puro clásico</span>
+        </button>
+      </div>
+    </div>
+
     <h3 style="font-size:0.9rem; margin-bottom:10px;">🔒 Contraseña de ajustes</h3>
     <div style="display:flex; gap:8px; margin-bottom:6px;">
       <input type="password" class="f-input" id="cfg-pass" placeholder="Contraseña" autocomplete="current-password" style="flex:1; margin:0;" />
@@ -1519,7 +1864,18 @@ function updateUI(d) {
     }
 
     document.getElementById('soc-val').textContent = Math.round(soc) + '%';
+    const ps3Num = document.getElementById('ps3-soc-num');
+    const ps3Bar = document.getElementById('ps3-bar-fill');
+    if (ps3Num) ps3Num.textContent = String(Math.round(soc));
+    if (ps3Bar) ps3Bar.style.width = soc.toFixed(1) + '%';
     window.lastSocPct = soc;
+    if (typeof window.syncPs3State === 'function') {
+      const pwrW = Math.abs(Number(d.power_w || 0));
+      const st = (d.discharging && (pwrW >= 1000 || soc <= 20)) ? 'alert'
+        : (d.discharging && soc < 50) ? 'warn'
+        : d.charging ? 'charging' : 'normal';
+      window.syncPs3State(st);
+    }
 
     // Tiempo Restante
     const rem = d.remaining_time || {};
@@ -1594,6 +1950,11 @@ function updateUI(d) {
     if (dFillEdge) dFillEdge.style.opacity = '0';
 
     document.getElementById('soc-val').textContent = '--%';
+    const ps3NumOff = document.getElementById('ps3-soc-num');
+    const ps3BarOff = document.getElementById('ps3-bar-fill');
+    if (ps3NumOff) ps3NumOff.textContent = '--';
+    if (ps3BarOff) ps3BarOff.style.width = '0%';
+    if (typeof window.syncPs3State === 'function') window.syncPs3State('normal');
     document.getElementById('time-h').textContent = '--';
     document.getElementById('time-m').textContent = '--';
     document.getElementById('time-label').textContent = 'BMS Desconectado / Sin Señal';
@@ -2022,6 +2383,129 @@ function connectLive() {
     setTimeout(connectLive, 4000);
   };
 }
+
+// ── Tema PS3 XMB vs EcoFlow OLED (persistido por navegador) ──
+(function () {
+  const THEME_KEY = 'bms-panel-theme';
+  let waveState = 'normal';
+  const canvas = document.getElementById('ps3-waves');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  let W = 0, H = 0, gradA = null, gradB = null, gradC = null, rafId = 0;
+
+  const PALETTES = {
+    normal:   ['rgba(130, 220, 255, 0.42)', 'rgba(72, 174, 255, 0.26)', 'rgba(215, 246, 255, 0.58)', 'rgba(110, 206, 255, 0.18)'],
+    charging: ['rgba(104, 240, 172, 0.40)', 'rgba(56, 198, 224, 0.24)', 'rgba(204, 255, 228, 0.56)', 'rgba(84, 224, 180, 0.18)'],
+    warn:     ['rgba(255, 196, 98, 0.42)',  'rgba(235, 130, 34, 0.26)', 'rgba(255, 234, 188, 0.56)', 'rgba(255, 174, 72, 0.18)'],
+    alert:    ['rgba(255, 110, 126, 0.44)', 'rgba(214, 46, 68, 0.28)',  'rgba(255, 204, 210, 0.56)', 'rgba(255, 92, 112, 0.20)'],
+  };
+
+  function rebuildGradients() {
+    if (!ctx || !H) return;
+    const p = PALETTES[waveState] || PALETTES.normal;
+    gradA = ctx.createLinearGradient(0, H * 0.18, 0, H * 0.85);
+    gradA.addColorStop(0, p[0]); gradA.addColorStop(0.55, p[3]); gradA.addColorStop(1, 'rgba(0,0,0,0)');
+    gradB = ctx.createLinearGradient(0, H * 0.26, 0, H * 0.96);
+    gradB.addColorStop(0, p[1]); gradB.addColorStop(1, 'rgba(0,0,0,0)');
+    gradC = ctx.createLinearGradient(0, H * 0.14, 0, H * 0.72);
+    gradC.addColorStop(0, 'rgba(255,255,255,0)'); gradC.addColorStop(0.45, p[0]); gradC.addColorStop(1, 'rgba(255,255,255,0)');
+  }
+
+  function resizeWaves() {
+    if (!canvas || !ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = canvas.width = Math.floor(window.innerWidth * dpr);
+    H = canvas.height = Math.floor(window.innerHeight * dpr);
+    rebuildGradients();
+  }
+
+  function drawRibbon(t, yBase, amp, freq, speed, thickness, fillGrad, edgeColor) {
+    const step = Math.max(12, Math.floor(W / 85));
+    const topPts = [], botPts = [];
+    for (let x = 0; x <= W + step; x += step) {
+      const nx = x / W;
+      const yTop = H * yBase
+        + Math.sin(nx * freq + t * speed) * H * amp
+        + Math.sin(nx * (freq * 0.58) - t * speed * 0.72) * H * (amp * 0.48);
+      const swell = (0.55 + 0.45 * Math.sin(nx * (freq * 0.75) + t * speed * 0.9 + 1.1)) * H * thickness;
+      topPts.push([x, yTop]);
+      botPts.push([x, yTop + swell]);
+    }
+    ctx.beginPath();
+    ctx.moveTo(topPts[0][0], topPts[0][1]);
+    for (let i = 1; i < topPts.length; i++) ctx.lineTo(topPts[i][0], topPts[i][1]);
+    for (let i = botPts.length - 1; i >= 0; i--) ctx.lineTo(botPts[i][0], botPts[i][1]);
+    ctx.closePath();
+    ctx.fillStyle = fillGrad;
+    ctx.fill();
+    if (edgeColor) {
+      ctx.beginPath();
+      ctx.moveTo(topPts[0][0], topPts[0][1]);
+      for (let i = 1; i < topPts.length; i++) ctx.lineTo(topPts[i][0], topPts[i][1]);
+      ctx.strokeStyle = edgeColor;
+      ctx.lineWidth = 2.1;
+      ctx.stroke();
+    }
+  }
+
+  function tick(now) {
+    rafId = 0;
+    if (document.documentElement.getAttribute('data-theme') !== 'ps3' || document.hidden) return;
+    rafId = requestAnimationFrame(tick);
+    if (!ctx || !W) return;
+    const t = now * 0.00058;
+    const p = PALETTES[waveState] || PALETTES.normal;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'screen';
+    drawRibbon(t,       0.34, 0.085, 3.8,  1.00, 0.20, gradC, p[2]);
+    drawRibbon(t + 1.9, 0.48, 0.095, 3.2, -0.76, 0.24, gradA, p[2]);
+    drawRibbon(t + 3.6, 0.62, 0.075, 4.4,  0.64, 0.22, gradB, null);
+    drawRibbon(t + 5.1, 0.24, 0.060, 4.9, -0.52, 0.14, gradB, p[2]);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function ensureWavesRunning() {
+    if (document.documentElement.getAttribute('data-theme') === 'ps3' && !document.hidden) {
+      if (!W) resizeWaves();
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    } else if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  window.syncPs3State = function (st) {
+    if (st === waveState) return;
+    waveState = st || 'normal';
+    document.documentElement.setAttribute('data-state', waveState);
+    rebuildGradients();
+  };
+
+  window.setPanelTheme = function (theme) {
+    const t = (theme === 'ecoflow') ? 'ecoflow' : 'ps3';
+    document.documentElement.setAttribute('data-theme', t);
+    const oPs3 = document.getElementById('theme-opt-ps3');
+    const oEco = document.getElementById('theme-opt-ecoflow');
+    if (oPs3) oPs3.classList.toggle('active', t === 'ps3');
+    if (oEco) oEco.classList.toggle('active', t === 'ecoflow');
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    ensureWavesRunning();
+  };
+
+  window.togglePanelTheme = function () {
+    const cur = document.documentElement.getAttribute('data-theme') || 'ps3';
+    window.setPanelTheme(cur === 'ps3' ? 'ecoflow' : 'ps3');
+  };
+
+  window.addEventListener('resize', resizeWaves);
+  document.addEventListener('visibilitychange', ensureWavesRunning);
+  let initial = 'ps3';
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'ecoflow' || saved === 'ps3') initial = saved;
+  } catch (e) {}
+  document.documentElement.setAttribute('data-state', 'normal');
+  window.setPanelTheme(initial);
+})();
 
 // (arranque: lo hace el script del panel remoto, más abajo)
 </script>
