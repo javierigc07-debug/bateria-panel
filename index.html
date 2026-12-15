@@ -1353,25 +1353,34 @@
       background: linear-gradient(180deg, var(--ds-accent) 0%, var(--ds-accent-pale) 82%);
     }
 
-    /* Metallic Scanline Hinge Tabs */
+    /* Metallic Scanline Hinge Tabs — full width edge-to-edge */
     html[data-theme="ds"] .tabs-nav {
+      width: 100% !important;
+      max-width: none !important;
+      display: flex;
+      justify-content: flex-start;
       background:
         repeating-linear-gradient(0deg, #cfd4da 0px, #cfd4da 2px, #dde1e6 2px, #dde1e6 4px);
+      border: none;
       border-bottom: 2px solid #282828;
       border-radius: 0;
-      padding: 6px 12px;
-      margin: 0 0 12px;
+      padding: 7px 14px;
+      margin: 0 0 14px;
       gap: 8px;
     }
     html[data-theme="ds"] .tab-btn {
+      flex: 0 0 auto;
       border-radius: 0;
       border: 2px solid #282828;
       background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 100%);
       color: #181818;
       font-family: 'DotGothic16', monospace;
-      font-size: 0.88rem;
-      padding: 6px 10px;
+      font-size: 0.9rem;
+      padding: 6px 14px;
       box-shadow: inset 0 0 0 1px #ffffff;
+    }
+    @media (max-width: 640px) {
+      html[data-theme="ds"] .tab-btn { flex: 1; padding: 6px 8px; font-size: 0.84rem; }
     }
     html[data-theme="ds"] .tab-btn.active {
       background: linear-gradient(180deg, var(--ds-accent-light) 0%, var(--ds-accent) 100%);
@@ -1455,15 +1464,15 @@
       min-width: 0;
     }
     .ds-soc-big {
-      font-family: 'Pixelify Sans', 'DotGothic16', monospace;
-      font-size: 3.6rem;
+      font-family: 'DotGothic16', monospace;
+      font-size: 3.8rem;
       font-weight: 700;
-      line-height: 0.88;
+      line-height: 0.9;
       color: #141414;
       letter-spacing: -0.02em;
     }
-    @media (min-width: 1024px) { .ds-soc-big { font-size: 4.3rem; } }
-    .ds-soc-pct { font-size: 1.7rem; color: var(--ds-accent-dark); margin-left: 2px; }
+    @media (min-width: 1024px) { .ds-soc-big { font-size: 4.5rem; } }
+    .ds-soc-pct { font-size: 1.8rem; color: var(--ds-accent-dark); margin-left: 3px; }
     html[data-theme="ds"][data-state="warn"] .ds-soc-pct { color: var(--st-orange); }
     html[data-theme="ds"][data-state="alert"] .ds-soc-big,
     html[data-theme="ds"][data-state="alert"] .ds-soc-pct { color: var(--st-red); }
@@ -1624,43 +1633,79 @@
     html[data-theme="ds"] .p-col {
       background: linear-gradient(180deg, #ffffff 0%, #eaeff4 100%);
       border: 2px solid #282828;
-      padding: 8px 10px;
+      padding: 9px 12px;
       box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.12);
     }
     html[data-theme="ds"] .p-label {
       font-family: 'Silkscreen', monospace;
       font-size: 0.65rem;
       color: var(--ds-muted);
+      margin-bottom: 4px;
+    }
+    html[data-theme="ds"] .p-val-row {
+      background: #ffffff;
+      border: 1.5px solid #9aa6b4;
+      padding: 3px 9px;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 6px;
     }
     html[data-theme="ds"] .p-val {
-      font-family: 'Pixelify Sans', 'DotGothic16', monospace;
+      font-family: 'DotGothic16', monospace;
       color: #141414;
-      font-size: 1.75rem;
+      font-size: 1.95rem;
+      font-weight: 700;
+      line-height: 1.1;
     }
-    html[data-theme="ds"] .p-unit { color: var(--ds-accent-dark); font-family: 'DotGothic16', monospace; }
-    html[data-theme="ds"] .line-indicator { border-radius: 0; height: 4px; }
+    html[data-theme="ds"] .p-unit { color: var(--ds-accent-dark); font-family: 'DotGothic16', monospace; font-size: 1rem; }
+    html[data-theme="ds"] .line-indicator { border-radius: 0; height: 4px; width: 100%; }
 
     /* 4 Pastel-Gradient DS Sidebar Tiles */
-    html[data-theme="ds"] .widgets-grid { gap: 10px; }
+    html[data-theme="ds"] .widgets-grid { gap: 12px; align-content: start; }
     html[data-theme="ds"] .widget-box {
       border-radius: 0;
       border: 2px solid #282828;
-      box-shadow: inset 0 0 0 1px #ffffff, 2px 2px 0 rgba(0, 0, 0, 0.12);
-      padding: 10px 12px;
+      box-shadow: inset 0 0 0 1px #ffffff, 3px 3px 0 rgba(0, 0, 0, 0.13);
+      padding: 14px 16px;
+      min-height: 148px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    html[data-theme="ds"] .widget-box:nth-child(1) { background: linear-gradient(180deg, #a8dcff 0%, #ffffff 74%); }
-    html[data-theme="ds"] .widget-box:nth-child(2) { background: linear-gradient(180deg, #a8f0b8 0%, #ffffff 74%); }
-    html[data-theme="ds"] .widget-box:nth-child(3) { background: linear-gradient(180deg, #ffd498 0%, #ffffff 74%); }
-    html[data-theme="ds"] .widget-box:nth-child(4) { background: linear-gradient(180deg, #f8b8e0 0%, #ffffff 74%); }
+    @media (max-width: 1023px) {
+      html[data-theme="ds"] .widget-box { min-height: 112px; padding: 11px 12px; }
+    }
+    html[data-theme="ds"] .widget-box:nth-child(1) { background: linear-gradient(180deg, #a8dcff 0%, #ffffff 76%); }
+    html[data-theme="ds"] .widget-box:nth-child(2) { background: linear-gradient(180deg, #a8f0b8 0%, #ffffff 76%); }
+    html[data-theme="ds"] .widget-box:nth-child(3) { background: linear-gradient(180deg, #ffd498 0%, #ffffff 76%); }
+    html[data-theme="ds"] .widget-box:nth-child(4) { background: linear-gradient(180deg, #f8b8e0 0%, #ffffff 76%); }
     html[data-theme="ds"] .w-icon {
       border-radius: 0;
-      border: 1.5px solid #282828;
+      border: 2px solid #282828;
       background: #ffffff;
+      width: 34px;
+      height: 34px;
     }
-    html[data-theme="ds"] .w-tag { font-family: 'Silkscreen', monospace; font-size: 0.6rem; color: #384250; }
-    html[data-theme="ds"] .w-title { font-family: 'DotGothic16', monospace; color: #384250; font-size: 0.8rem; }
-    html[data-theme="ds"] .w-value { font-family: 'Pixelify Sans', 'DotGothic16', monospace; color: #101010; }
-    html[data-theme="ds"] .w-value .unit { font-family: 'DotGothic16', monospace; color: #4a5460; }
+    html[data-theme="ds"] .w-tag { font-family: 'Silkscreen', monospace; font-size: 0.62rem; color: #384250; }
+    html[data-theme="ds"] .w-title { font-family: 'DotGothic16', monospace; color: #384250; font-size: 0.88rem; margin-bottom: 4px; }
+    html[data-theme="ds"] .w-value {
+      font-family: 'DotGothic16', monospace;
+      color: #101010;
+      font-size: 1.95rem;
+      font-weight: 700;
+      line-height: 1.08;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1.5px solid #9aa6b4;
+      padding: 4px 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+    @media (max-width: 1023px) {
+      html[data-theme="ds"] .w-value { font-size: 1.45rem; padding: 3px 8px; }
+    }
+    html[data-theme="ds"] .w-value .unit { font-family: 'DotGothic16', monospace; color: #4a5460; font-size: 0.92rem; }
 
     /* Chart & History Cards in DS Lite Mode */
     html[data-theme="ds"] .live-chart-card,
@@ -1684,7 +1729,7 @@
       background-size: 16px 16px;
       border: 1.5px solid #8894a0;
     }
-    html[data-theme="ds"] .st-kpi b { font-family: 'Pixelify Sans', 'DotGothic16', monospace; color: #101010; }
+    html[data-theme="ds"] .st-kpi b { font-family: 'DotGothic16', monospace; color: #101010; }
     html[data-theme="ds"] .hf-btn,
     html[data-theme="ds"] .hist-refresh {
       border-radius: 0;
