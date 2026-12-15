@@ -1298,11 +1298,86 @@
     }
     @media (min-width: 1024px) {
       html[data-theme="ds"] .app-viewport {
+        max-width: 1040px !important;
         margin: 16px auto;
         min-height: calc(100vh - 32px);
         border: 2px solid #282828;
         box-shadow: 0 0 0 4px #ffffff, 0 0 0 6px #8c96a2, 0 20px 44px rgba(0, 0, 0, 0.22);
       }
+      /* Dual-Screen Desktop Layout: Top Screen full width, Bottom Touch Screen 50/50 */
+      html[data-theme="ds"] #view-dev.active {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        align-items: stretch;
+      }
+      html[data-theme="ds"] .live-layout { display: contents !important; }
+      html[data-theme="ds"] #view-dev > .disconnected-banner,
+      html[data-theme="ds"] .live-hero { grid-column: 1 / -1; margin-bottom: 0; }
+      html[data-theme="ds"] .widgets-grid {
+        grid-column: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        align-content: stretch;
+      }
+      html[data-theme="ds"] .live-chart-card {
+        grid-column: 2;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex;
+        flex-direction: column;
+      }
+      html[data-theme="ds"] .live-chart-card .chart-head {
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        border-bottom: 1px solid #d0d8e0;
+        padding: 0 12px 0 0;
+        margin: 0;
+      }
+      html[data-theme="ds"] .live-chart-card .chart-title {
+        background: linear-gradient(180deg, var(--ds-accent-pale) 0%, #ffffff 100%);
+        border-right: 2px solid #282828;
+        border-bottom: 2px solid #282828;
+        padding: 5px 12px;
+        font-size: 0.85rem;
+        margin-bottom: -1px;
+      }
+      html[data-theme="ds"] .live-chart-card .chart-sub {
+        display: none;
+      }
+      html[data-theme="ds"] .live-chart-card .chart-svg {
+        flex: 1;
+        margin: 10px 12px 12px;
+        min-height: 155px;
+      }
+      /* Desktop Top Screen: Big Square DS Clock on LEFT, SOC + Bar + Black Bar on RIGHT */
+      html[data-theme="ds"] .ds-bat-hud {
+        display: grid !important;
+        grid-template-columns: 160px 1fr;
+        grid-template-rows: auto auto auto;
+        column-gap: 18px;
+        row-gap: 10px;
+        align-items: center;
+      }
+      html[data-theme="ds"] .ds-hud-top { display: contents; }
+      html[data-theme="ds"] .ds-clock-wrap {
+        grid-column: 1;
+        grid-row: 1 / 4;
+        align-self: center;
+      }
+      html[data-theme="ds"] .ds-sq-clock { width: 156px; height: 156px; }
+      html[data-theme="ds"] .ds-sq-date { font-size: 11px; padding: 3px 0; }
+      html[data-theme="ds"] .ds-hud-left {
+        grid-column: 2;
+        grid-row: 1;
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      html[data-theme="ds"] .ds-px-bar { grid-column: 2; grid-row: 2; }
+      html[data-theme="ds"] .ds-black-bar { grid-column: 2; grid-row: 3; }
     }
 
     /* BIOS Top Bar */
@@ -1665,19 +1740,19 @@
     html[data-theme="ds"] .line-indicator { border-radius: 0; height: 4px; width: 100%; }
 
     /* 4 Pastel-Gradient DS Sidebar Tiles */
-    html[data-theme="ds"] .widgets-grid { gap: 12px; align-content: start; }
+    html[data-theme="ds"] .widgets-grid { gap: 10px; align-content: start; }
     html[data-theme="ds"] .widget-box {
       border-radius: 0;
       border: 2px solid #282828;
-      box-shadow: inset 0 0 0 1px #ffffff, 3px 3px 0 rgba(0, 0, 0, 0.13);
-      padding: 14px 16px;
-      min-height: 148px;
+      box-shadow: inset 0 0 0 1px #ffffff, 2px 2px 0 rgba(0, 0, 0, 0.13);
+      padding: 10px 12px;
+      min-height: 98px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     @media (max-width: 1023px) {
-      html[data-theme="ds"] .widget-box { min-height: 112px; padding: 11px 12px; }
+      html[data-theme="ds"] .widget-box { min-height: 96px; padding: 9px 10px; }
     }
     html[data-theme="ds"] .widget-box:nth-child(1) { background: linear-gradient(180deg, #a8dcff 0%, #ffffff 76%); }
     html[data-theme="ds"] .widget-box:nth-child(2) { background: linear-gradient(180deg, #a8f0b8 0%, #ffffff 76%); }
