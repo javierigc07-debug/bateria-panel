@@ -2498,7 +2498,7 @@ function connectLive() {
 
   window.addEventListener('resize', resizeWaves);
   document.addEventListener('visibilitychange', ensureWavesRunning);
-  let initial = 'ps3';
+  let initial = 'ecoflow';
   try {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === 'ecoflow' || saved === 'ps3') initial = saved;
